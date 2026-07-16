@@ -1,5 +1,3 @@
 use sqlx::{Pool, Postgres};
 
-pub struct AppData {
-    pub pool: Pool<Postgres>,
-}
+pub type Database = Pool<Postgres>;

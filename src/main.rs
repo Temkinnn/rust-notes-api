@@ -10,12 +10,7 @@ mod handlers;
 
 #[actix_web::main]
 async fn main() -> std::io::Result<()> {
-    dotenvy::dotenv().expect("Failed to load enviroment variables");
-    let database_url = env::var("DATABASE_URL").expect("DATABASE_URL look up failed");
-
-    let pool = PgPool::connect(&database_url)
-        .await
-        .expect("Error with connecting to database");
+    let pool = DatabasePool::init().await;
 
     let server = HttpServer::new(move || {
         App::new()
