@@ -1,10 +1,27 @@
+use serde::{Deserialize, Serialize};
 use sqlx::prelude::FromRow;
 
-use crate::models::todo::Todo;
+use crate::{config::Id, models::todo::Todo};
 
-#[derive(FromRow)]
+#[derive(FromRow, Serialize)]
 pub struct User {
-    id: i32,
-    username: String,
-    todos: Vec<Todo>,
+    pub id: Id,
+    pub username: String,
+}
+
+#[derive(FromRow, Serialize)]
+pub struct UserTodos {
+    pub id: Id,
+    pub username: String,
+    pub todos: sqlx::types::Json<Vec<Todo>>,
+}
+
+#[derive(Deserialize)]
+pub struct CreateUserDto {
+    pub username: String,
+}
+
+#[derive(Deserialize)]
+pub struct UpdateUserDto {
+    pub username: String,
 }
